@@ -1,0 +1,4 @@
+(library
+ (name mergemap)
+ (public_name patricia-tree-mergemap)
+ (libraries patricia-tree))
