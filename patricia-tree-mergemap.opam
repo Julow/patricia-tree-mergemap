@@ -3,6 +3,7 @@ opam-version: "2.0"
 depends: [
   "dune" {>= "3.20"}
   "patricia-tree"
+  "qcheck" {> "0.90" & with-test}
   "odoc" {with-doc}
 ]
 build: [

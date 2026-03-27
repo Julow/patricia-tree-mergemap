@@ -63,9 +63,7 @@ sig
   val mapq : (key -> 'a -> 'a option) -> 'a t -> 'a t
 
   val iter : (key -> 'a -> unit) -> 'a t -> unit
-  val iter_sorted : (key -> 'a -> unit) -> 'a t -> unit
   val fold : (key -> 'a -> 'b -> 'b) -> 'a t -> 'b -> 'b
-  val fold_sorted: (key -> 'a -> 'b -> 'b) -> 'a t -> 'b -> 'b
   val union : (key -> 'a -> 'a -> 'a) -> 'a t -> 'a t -> 'a t
   val inter : (key -> 'a -> 'b -> 'c) -> 'a t -> 'b t -> 'c t
   (* val interf : (key -> 'a -> 'b -> 'c option) -> 'a t -> 'b t -> 'c t *)
