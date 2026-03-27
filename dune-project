@@ -6,4 +6,9 @@
 
 (package
  (name patricia-tree-mergemap)
- (depends patricia-tree))
+ (depends
+  patricia-tree
+  (qcheck
+   (and
+    (> 0.90)
+    :with-test))))
