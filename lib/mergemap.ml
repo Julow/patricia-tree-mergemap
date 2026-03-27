@@ -115,19 +115,7 @@ struct
 
   let iter f m = M.iter (fun _k l -> Lmap.iter f l) m
 
-  (* Inefficiently implemented: Each sublists are merged with the ever growing
-     accumulator. O(n^2) time. *)
-  let to_sorted_list m =
-    M.fold
-      (fun _k l acc -> List.merge (fun a b -> K.compare (fst a) (fst b)) l acc)
-      m []
-
-  let iter_sorted f m =
-    List.iter (fun (k, v) -> f k v) (to_sorted_list m)
-
   let fold f m a = M.fold (fun _k l acc -> Lmap.fold f l acc) m a
-  let fold_sorted f m a =
-    List.fold_left (fun acc (k,v) -> f k v acc) a (to_sorted_list m)
 
   let size m = fold (fun _ _ w -> succ w) m 0
 
